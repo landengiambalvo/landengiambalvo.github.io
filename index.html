@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landen Giambalvo</title>
+<meta name="claude:search" content="Engineering portfolio site for Landen Giambalvo, a mechanical engineering student at the University of Vermont. Scrolling drives his short fin SolidWorks robot frame down through illustrated soil past his burrowing research. Then interactive 3D views of his own CAD: nineteen frame designs, an interactive chart and table of his 15 burrowing trials, a replay of them, and a leather embossing roller, plus a cantilever beam from a team project with its FEA stress. Also experience, four labeled 3D demonstrations (gearbox, CNC milling, tensile test, burrower), skills and contact, with his headshot. Dark mode: midnight blue and bright orange. Personal website, resume site.">
+<meta name="description" content="Landen Giambalvo is a mechanical engineering student at the University of Vermont who prototypes small burrowing robots for lunar and planetary soil.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23101d30'/%3E%3Cpath d='M11 5h10v14c0 4-3 7-5 9-2-2-5-5-5-9z' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar">
+  <a class="me" href="#top">Landen <span>Giambalvo</span></a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#work">Experience</a>
+    <a href="#bench">3D demos</a>
+    <a class="wide" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="descent" id="research" aria-label="Introduction and burrowing robot research">
+  <div class="scene">
+    <div class="gauge" aria-hidden="true">
+      <i style="top:0%"><span>0</span></i><i style="top:14.286%"><span>1</span></i><i style="top:28.571%"><span>2</span></i><i style="top:42.857%"><span>3</span></i><i style="top:57.143%"><span>4</span></i><i style="top:71.429%"><span>5</span></i><i style="top:85.714%"><span>6</span></i><i style="top:100%"><span>7</span></i>
+      <b style="top:6%"><span>0.4</span><small>body-lengths</small></b>
+    </div>
+    <p class="note">My SolidWorks frame: <b>short fin</b><span>. Sand and cable are illustrated.</span></p>
+  </div>
+
+  <div class="story">
+    <div class="hero">
+      <h1>Landen Giambalvo</h1>
+      <div class="intro">
+        <img src="img/landen-giambalvo.jpg" width="1000" height="1000" alt="Portrait of Landen Giambalvo">
+        <p>Mechanical engineering student at the University of Vermont. I prototype small robots that burrow through loose soil, with the Moon in mind.</p>
+      </div>
+      <div class="links">
+        <a class="btn" href="mailto:landengiambalvo@outlook.com" data-mail>Email me</a>
+        <!--pdf--><a class="btn alt" href="Landen-Giambalvo-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><!--/pdf-->
+        <a class="btn alt" href="https://www.linkedin.com/in/landengiambalvo" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <article class="layer"><div>
+      <p class="when">INTERACT Robotics Lab, University of Vermont<br>Undergraduate researcher, August to December 2026</p>
+      <h2>How should a robot move underground?</h2>
+      <p>I was the sole researcher on a NASA-funded project, <i>Robotic Design Principles for Subterranean Locomotion</i>. The goal it serves is burrowing through lunar and planetary regolith, the loose, sharp soil that covers the Moon.</p>
+    </div></article>
+
+    <article class="layer"><div>
+      <h2>Borrowed from a mole crab</h2>
+      <p>The Pacific mole crab, <i>Emerita analoga</i>, vanishes into wet sand in seconds. I drew on its burrowing techniques to prototype small robots that travel through granular media by local fluidization: loosening the grains right beside the body until they give way.</p>
+    </div></article>
+
+    <article class="layer"><div>
+      <h2>Ten-plus fin assemblies to curb the spin</h2>
+      <p>Fins resist the body turning as it digs. I worked through more than ten stabilizing fin assemblies in SolidWorks, adapting published fin geometry (Li et al., RoboSoft 2025) and varying surface area and fin dimensions.</p>
+    </div></article>
+
+    <article class="layer"><div>
+      <h2>Then I ran a controlled study</h2>
+      <p>Three assemblies, burrowing in regolith simulant, with depth and velocity measured from video in Tracker.</p>
+      <dl class="trial">
+        <div><dt>controlled trials</dt><dd>15</dd></div>
+        <div><dt>assemblies compared</dt><dd>3</dd></div>
+        <div><dt>per burrowing run</dt><dd>300 s</dd></div>
+        <div><dt>position measurements per trial</dt><dd>~9,000</dd></div>
+      </dl>
+    </div></article>
+
+    <article class="layer"><div>
+      <h2>Noisy video in, clean velocity out</h2>
+      <p>I developed the data pipeline: outlier filtering, then a monotonic fit, then smoothing. It yields averaged depth and velocity profiles for each design, which guide the scale-up to larger regolith simulant environments.</p>
+    </div></article>
+
+    <article class="layer"><div>
+      <h2>Up to seven body‑lengths deep</h2>
+      <p>That is the greatest depth my fin designs reached during development, and it is how far this page has just taken you. In the controlled study, the short fin shown here averaged 4.87. Each mark on the gauge is one robot length, 27 mm.</p>
+    </div></article>
+  </div>
+</section>
+
+<section class="demo" id="frames" data-demo="frames"><div class="wrap">
+  <header><h2>How the frame evolved</h2><p>Nineteen of the frames I modeled in SolidWorks for this project, grouped by the month I saved them. Pick one, turn it around and open it up.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>My SolidWorks parts.</b> Exported from the original files, dimensions unchanged. Caps are shown in gray.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="band results" id="results"><div class="wrap">
+  <header>
+    <h2>Smaller fins dug deeper</h2>
+    <p class="lede">Across 15 trials, mean depth fell as the frame’s surface area grew. The short fin averaged more than twice the depth of the long fin.</p>
+  </header>
+  <div class="figure" id="trial-figure"></div>
+  <noscript><img src="img/comparison-figure.png" width="2880" height="3200" alt="Depth against time for three fin designs, and the final depth of all 15 trials."></noscript>
+  <p class="aside">Drawn from my 15 Tracker recordings, five per design, with outliers removed and a monotonic fit. Thick lines are means and thin lines are single runs. Pick one design to shade ± one standard deviation. One body-length is 27 mm. Areas cover the whole frame; only the fins change. <a href="img/comparison-figure.png" data-zoom>See the original lab figure</a></p>
+</div></section>
+
+<section class="demo" id="trials" data-demo="trials"><div class="wrap">
+  <header><h3>Watch the three frames race</h3><p>My three test frames, side by side at true scale, sinking at the average rate I measured. Drag the time to any point in the five-minute run.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>My parts and my data.</b> The frames come from my SolidWorks files and follow the mean curves above. The sand is illustrated.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="demo up" id="projects" data-demo="roller"><div class="wrap">
+  <h2 class="lead">More of my SolidWorks work</h2>
+  <header><h3>A floral roller for embossing leather</h3><p>For a manufacturing course (ME 3390) I finished a belt from a pre-cut blank and costed the process. A purchased embossing roll costs $270, so I modeled my own pattern in SolidWorks and 3D printed it in PLA.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>My SolidWorks part.</b> The impression is computed from the roller's own surface. The leather is illustrated.</p></div>
+    <div class="panel"></div>
+  </div>
+  <div class="facts">
+    <p>Working from the course’s 15-step process, I assigned setup and run times, many of them estimates, and built a cost model. Batching is what makes the belt affordable. Buying the equipment is not included.</p>
+    <dl>
+      <div><dt>cost of a single belt</dt><dd>$72.84</dd></div>
+      <div><dt>each, in a batch of 30</dt><dd>$32.23</dd></div>
+      <div><dt>estimated run time per belt</dt><dd>35 min</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="demo" id="beam" data-demo="beam"><div class="wrap">
+  <header><h3>A beam redesigned from its stress map</h3><p>A team of four in Mechanics of Solids (ME 1140) had to hold 1 kg at a point 200 mm out and 40 mm to the side. The stress map of our first version showed it needed support against the twist, so the final one is hollow, with X‑shaped bracing inside and a diagonal strut.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>Our SolidWorks parts and simulation results.</b> Colors and bending are read from the saved study files. Clamp and weight are illustrated.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <h2>Experience</h2>
+
+  <div class="jobs">
+    <article class="job w7" id="materials">
+      <p class="meta"><b>Mechanical Materials Characterization Study</b><br>Course project, ME 2111, August to December 2026</p>
+      <h3>Pulling, crushing and denting materials to see how they fail</h3>
+      <div class="tests" id="tests" aria-hidden="true"></div>
+      <p>Tensile, compression, and Brinell and Rockwell hardness tests on steels, aluminum alloys, brass and PMMA. From the curves I found 0.2% offset yield, elastic modulus and strain hardening (Ramberg-Osgood), then compared the fracture surfaces.</p>
+    </article>
+
+    <article class="job w5" id="polymer">
+      <p class="meta"><b>Polymer Nanocomposites</b><br>Undergraduate researcher, University of Vermont, August 2025 to May 2026</p>
+      <h3>Pressing spirulina in search of a strong, bio-based material</h3>
+      <div class="mini" data-demo="fixture"><div class="view"></div><div class="panel" hidden></div><p class="disclose"><b>My SolidWorks part.</b> A sample extraction fixture, 80 × 30 mm.</p></div>
+      <ol class="steps">
+        <li><b>Press</b> samples in precision molds at controlled temperature and load.</li>
+        <li><b>Extract</b> them with fixtures I designed, which reduced damage.</li>
+        <li><b>Image</b> the cross-sections with a scanning electron microscope.</li>
+      </ol>
+    </article>
+
+    <article class="job w5" id="jet">
+      <p class="meta"><b>Jet Propelled Vehicle design project</b><br>Team lead, January to May 2025</p>
+      <h3>A light, stiff chassis with a load to carry</h3>
+      <dl class="sums">
+        <div><dt>payload</dt><dd>5 lb</dd></div>
+        <div><dt>people on the team I led</dt><dd>4</dd></div>
+      </dl>
+      <p>I designed the chassis in SolidWorks, iterating on wall thickness and geometry to balance weight, rigidity and speed. We delivered ASME Y14.5 drawings, a bill of materials and technical documentation.</p>
+    </article>
+
+    <article class="job w7" id="tutors">
+      <p class="meta"><b>Landen Tutors</b><br>Founder, lead tutor and operations manager, Brooklyn, NY, January 2022 to present</p>
+      <h3>My tutoring business</h3>
+      <dl class="sums four">
+        <div><dt>lessons taught</dt><dd>300+</dd></div>
+        <div><dt>clients</dt><dd>10+</dd></div>
+        <div><dt>revenue growth, year over year</dt><dd>25%</dd></div>
+        <div><dt>personal profit over the last five years</dt><dd>$10,000+</dd></div>
+      </dl>
+      <p>Math and writing for K-12 students across New York City. It has grown through referral programs and the company website I launched.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band bench" id="bench"><div class="wrap">
+  <h2>Four machines to take apart</h2>
+  <p><strong>These are demonstrations, not my project work.</strong> Each model was generated by code for this website to explore mechanics I study and use. Drag to rotate, and use the sliders to run them, reshape them and pull them apart.</p>
+</div></section>
+
+<section class="demo" id="gearbox" data-demo="gearbox"><div class="wrap">
+  <header><h3>Planetary gearbox with three power paths</h3><p>One gear set gives a reduction, a reversal or a mild step-down, depending on which part is held still. Change the tooth counts and the ratio follows.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>Demonstration model.</b> Generated for this site, not my design work.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="demo up" id="cnc" data-demo="cnc"><div class="wrap">
+  <header><h3>A milling program, run line by line</h3><p>This G-code machines a bearing flange from an aluminum block, and the cutter removes exactly what each line tells it to. Select any line to jump there.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>Demonstration model.</b> Generated for this site, not a part or program I made.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="demo" id="tensile" data-demo="tensile"><div class="wrap">
+  <header><h3>Tensile test with a live stress-strain curve</h3><p>A round specimen is pulled until it breaks while its curve draws alongside. Drag the test by hand to watch the neck form and the load fall.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>Demonstration model.</b> Curves come from typical handbook values, not from my test data.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="demo up" id="burrower" data-demo="burrower"><div class="wrap">
+  <header><h3>Inside a vibrating burrower</h3><p>A motor spins an off-center mass. The shaking loosens the grains around the body so it settles under its own weight, and the fins resist the spin.</p></header>
+  <div class="rig">
+    <div class="stage"><div class="view"></div><p class="disclose"><b>Demonstration model.</b> A generic concept generated for this site. It is not the lab's robot and shows no research results.</p></div>
+    <div class="panel"></div>
+  </div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>What I work with</h2>
+  <div class="kits">
+    <div><h3>CAD and design</h3><ul>
+      <li>SolidWorks</li>
+      <li>Autodesk Inventor <small>Certified, June 2024</small></li>
+      <li>Autodesk Fusion 360</li>
+      <li>FEA</li>
+      <li>Engineering drawings <small>GD&amp;T to ASME Y14.5</small></li>
+    </ul></div>
+    <div><h3>Manufacturing</h3><ul>
+      <li>CNC milling</li>
+      <li>CAM</li>
+      <li>G/M-code</li>
+      <li>FDM 3D printing</li>
+      <li>Laser cutting</li>
+      <li>Soldering</li>
+    </ul></div>
+    <div><h3>Programming and data</h3><ul>
+      <li>Python</li>
+      <li>Arduino C++</li>
+      <li>Java</li>
+      <li>HTML</li>
+      <li>Tracker video analysis</li>
+      <li>Excel</li>
+    </ul></div>
+  </div>
+  <div class="school">
+    <div>
+      <h3>University of Vermont</h3>
+      <p>Bachelor of Science in Mechanical Engineering, May 2028<br>College of Engineering and Mathematical Sciences, Burlington, Vermont</p>
+    </div>
+    <dl>
+      <div><dt>GPA</dt><dd>3.65</dd></div>
+      <div><dt>Awards</dt><dd>Dean's List, Trustees Scholarship</dd></div>
+      <div><dt>Relevant coursework</dt><dd>Applied Thermodynamics, Material Science, System Dynamics, Fluid Dynamics, Manufacturing</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+</main>
+
+<dialog class="zoom" aria-label="Comparison figure, full size"><button type="button">Close</button><div><img src="img/comparison-figure.png" width="2880" height="3200" loading="lazy" alt="Comparison figure, full size: depth against time for three fin designs, and the final depth of all 15 trials."></div></dialog>
+
+<footer class="band contact" id="contact"><div class="wrap">
+  <h2>Have something that needs building?</h2>
+  <a class="big" href="mailto:landengiambalvo@outlook.com" data-mail>landengiambalvo@outlook.com</a>
+  <div class="links">
+    <a class="btn" href="https://www.linkedin.com/in/landengiambalvo" target="_blank" rel="noopener">LinkedIn</a>
+    <!--pdf--><a class="btn alt" href="Landen-Giambalvo-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><!--/pdf-->
+    <a class="btn alt" href="#top">Back to the surface</a>
+  </div>
+  <p class="fine">The robot frames, roller and fixture are exported from my SolidWorks files, the beam from my team’s, and the research chart is drawn from my own trial data. The sand, the leather and the four 3D demonstrations were generated for this site and are labeled where they appear.</p>
+</div></footer>
+
+<script src="js/core.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/cad.js"></script>
+<script src="js/sand.js"></script>
+<script src="js/descent.js"></script>
+<script src="js/work/frames.js"></script>
+<script src="js/work/results.js"></script>
+<script src="js/work/trials.js"></script>
+<script src="js/work/roller.js"></script>
+<script src="js/work/beam.js"></script>
+<script src="js/work/fixture.js"></script>
+<script src="js/work/tests.js"></script>
+<script src="js/mail.js"></script>
+<script src="js/demos/gearbox.js"></script>
+<script src="js/demos/cnc.js"></script>
+<script src="js/demos/tensile.js"></script>
+<script src="js/demos/burrower.js"></script>
+<script>
+  LG.descent().catch((e) => console.error(e));
+  LG.start();
+  LG.results(document.getElementById('trial-figure')).catch((e) => console.error(e));
+  LG.tests(document.getElementById('tests'));
+  // the figure opens over the page; without scripts the link simply opens the image
+  const zoom = document.querySelector('.zoom');
+  document.querySelectorAll('[data-zoom]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); zoom.showModal(); zoom.querySelector('div').scrollTo(0, 0); }));
+  zoom.addEventListener('click', (e) => { if (e.target === zoom || e.target.tagName === 'BUTTON') zoom.close(); });
+</script>
+</body>
+</html>

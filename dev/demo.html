@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo harness</title>
+<!-- dev/demo.html?demo=gearbox&ground=up&explode=1&t=3&az=0.6&set=drive:ring,speed:40   (t = seconds of simulated animation, then paused; az = extra azimuth in radians; zoom=1.5) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="demo" id="d">
+  <header><h3>Harness</h3><p>One demo on its own, for testing.</p></header>
+  <div class="rig"><div class="stage"><div class="view"></div></div><div class="panel"></div></div>
+</section>
+<pre id="log" style="color:red;padding:0 20px"></pre>
+<script>
+  const q = new URLSearchParams(location.search), log = document.getElementById('log');
+  addEventListener('error', (e) => { log.textContent += e.message + ' ' + e.filename + ':' + e.lineno + '\n'; });
+  addEventListener('unhandledrejection', (e) => { log.textContent += (e.reason && e.reason.stack || e.reason) + '\n'; });
+  const d = document.getElementById('d');
+  d.dataset.demo = q.get('demo');
+  if (q.get('ground')) d.classList.add(q.get('ground'));
+</script>
+<script src="../js/core.js"></script>
+<script src="../js/kit.js"></script>
+<script>
+  const s = document.createElement('script');
+  s.src = '../js/demos/' + q.get('demo') + '.js';
+  s.onload = async () => {
+    const st = await LG.mount(d);
+    for (const kv of (q.get('set') || '').split(',').filter(Boolean)) { const [k, v] = kv.split(':'); st.set[k](isNaN(v) ? v : +v); }
+    if (q.has('zoom')) { st.zoom = +q.get('zoom'); st.fit(); }
+    if (q.has('az')) { const T = LG.T, o = st.camera.position.clone().sub(st.controls.target).applyAxisAngle(new T.Vector3(0, 1, 0), +q.get('az')); st.camera.position.copy(st.controls.target).add(o); }
+    if (q.has('explode')) st.setExplode(+q.get('explode'), true);
+    if (q.has('t')) { for (let t = 0; t < +q.get('t'); t += 1 / 60) { st.time += 1 / 60; st.ctl.update && st.ctl.update(1 / 60, st.time); } st.setPlaying && st.setPlaying(false); st.playing = false; }
+    st.visible = true;
+    const go = () => { st.dirty = 2; st.frame(1 / 60); requestAnimationFrame(go); }; go();
+    document.title = 'ready';
+  };
+  s.onerror = () => { log.textContent = 'demo script missing'; };
+  document.body.append(s);
+</script>
+</body>
+</html>
